@@ -16,6 +16,7 @@ O projeto segue uma organização em camadas:
 |---|---|
 | `cadastroVIEW.java` | Tela de cadastro de produtos |
 | `listagemVIEW.java` | Tela de listagem e venda de produtos |
+| `vendasVIEW.java` | Tela de vendas (produtos com status "Vendido") |
 | `ProdutosDTO.java` | Objeto de transferência de dados (id, nome, valor, status) |
 | `ProdutosDAO.java` | Acesso aos dados dos produtos no banco |
 | `conectaDAO.java` | Conexão com o banco de dados MySQL |
@@ -26,7 +27,8 @@ O projeto segue uma organização em camadas:
 - [x] Botão **Salvar** cadastrando o produto no banco de dados
 - [x] Mensagem informando se o cadastro foi realizado com sucesso ou não
 - [x] Listagem de todos os produtos cadastrados na tela de listagem
-- [ ] Venda de produtos e consulta de vendas (próximas etapas)
+- [x] Venda de produto pelo ID na tela de listagem (status passa a "Vendido")
+- [x] Tela de Vendas exibindo apenas os produtos vendidos (botão **Consultar Vendas**)
 
 ## Tecnologias utilizadas
 
