@@ -1,3 +1,5 @@
+import javax.swing.JOptionPane;
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -152,8 +154,13 @@ public class cadastroVIEW extends javax.swing.JFrame {
         boolean salvo = produtodao.cadastrarProduto(produto);
 
         if (salvo) {
+            JOptionPane.showMessageDialog(this, "Produto cadastrado com sucesso!",
+                    "Cadastro", JOptionPane.INFORMATION_MESSAGE);
             cadastroNome.setText("");
             cadastroValor.setText("");
+        } else {
+            JOptionPane.showMessageDialog(this, "Erro: não foi possível cadastrar o produto.",
+                    "Cadastro", JOptionPane.ERROR_MESSAGE);
         }
 
     }//GEN-LAST:event_btnCadastrarActionPerformed
