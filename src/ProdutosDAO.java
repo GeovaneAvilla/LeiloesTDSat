@@ -81,6 +81,17 @@ public class ProdutosDAO {
     }
     
     public ArrayList<ProdutosDTO> listarProdutos(){
+        return buscarProdutos("SELECT id, nome, valor, status FROM produtos ORDER BY id", null);
+    }
+
+    /** Busca apenas os produtos com status "Vendido". */
+    public ArrayList<ProdutosDTO> listarProdutosVendidos(){
+        return buscarProdutos(
+                "SELECT id, nome, valor, status FROM produtos WHERE status = ? ORDER BY id",
+                "Vendido");
+    }
+
+    private ArrayList<ProdutosDTO> buscarProdutos(String sql, String status){
 
         listagem = new ArrayList<>();
         conn = new conectaDAO().connectDB();
@@ -88,9 +99,11 @@ public class ProdutosDAO {
             return listagem;
         }
 
-        String sql = "SELECT id, nome, valor, status FROM produtos ORDER BY id";
         try {
             prep = conn.prepareStatement(sql);
+            if (status != null) {
+                prep.setString(1, status);
+            }
             resultset = prep.executeQuery();
 
             while (resultset.next()) {
