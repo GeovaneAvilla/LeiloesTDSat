@@ -1,5 +1,6 @@
 
 import java.util.ArrayList;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 /*
@@ -136,11 +137,27 @@ public class listagemVIEW extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVenderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVenderActionPerformed
-        String id = id_produto_venda.getText();
-        
+        String id = id_produto_venda.getText().trim();
+
+        int idProduto;
+        try {
+            idProduto = Integer.parseInt(id);
+        } catch (NumberFormatException erro) {
+            JOptionPane.showMessageDialog(this, "Informe um ID de produto válido.",
+                    "Vender", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
         ProdutosDAO produtosdao = new ProdutosDAO();
-        
-        //produtosdao.venderProduto(Integer.parseInt(id));
+
+        if (produtosdao.venderProduto(idProduto)) {
+            JOptionPane.showMessageDialog(this, "Produto " + idProduto + " vendido com sucesso!",
+                    "Vender", JOptionPane.INFORMATION_MESSAGE);
+            id_produto_venda.setText("");
+        } else {
+            JOptionPane.showMessageDialog(this, "Não foi possível vender: o produto " + idProduto
+                    + " não existe ou já foi vendido.", "Vender", JOptionPane.ERROR_MESSAGE);
+        }
         listarProdutos();
     }//GEN-LAST:event_btnVenderActionPerformed
 
