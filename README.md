@@ -20,11 +20,17 @@ O projeto segue uma organização em camadas:
 | `ProdutosDAO.java` | Acesso aos dados dos produtos no banco |
 | `conectaDAO.java` | Conexão com o banco de dados MySQL |
 
-> Projeto em desenvolvimento: a implementação foi iniciada e será evoluída nas próximas etapas.
+### Funcionalidades implementadas
+
+- [x] `cadastroVIEW` definida como tela principal do projeto
+- [x] Botão **Salvar** cadastrando o produto no banco de dados
+- [x] Mensagem informando se o cadastro foi realizado com sucesso ou não
+- [x] Listagem de todos os produtos cadastrados na tela de listagem
+- [ ] Venda de produtos e consulta de vendas (próximas etapas)
 
 ## Tecnologias utilizadas
 
-- **Java** (JDK 18) com **Swing** para a interface gráfica
+- **Java** (JDK 17 ou superior) com **Swing** para a interface gráfica
 - **MySQL** como banco de dados (base `uc11`)
 - **JDBC** com MySQL Connector/J
 - **Apache NetBeans** (projeto Ant)
@@ -32,6 +38,6 @@ O projeto segue uma organização em camadas:
 
 ## Como executar
 
-1. Importe o banco de dados `uc11` no seu MySQL.
-2. Ajuste usuário e senha em `src/conectaDAO.java`, se necessário.
-3. Abra o projeto no NetBeans e execute a tela `cadastroVIEW`.
+1. No MySQL, crie o banco `uc11` e importe o script `database/uc11.sql`.
+2. Copie `db.properties.exemplo` para `db.properties` (na raiz do projeto) e informe o usuário e a senha do seu MySQL. Esse arquivo é ignorado pelo Git, para a senha não ir ao repositório.
+3. Abra o projeto no NetBeans e execute (F6): a tela `cadastroVIEW` abre como tela principal.
